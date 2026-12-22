@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Anek Latin";
+  src: url("./assets/fonts/anek-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anek Gujarati";
+  src: url("./assets/fonts/anek-gujarati-name.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  src: url("./assets/fonts/martian-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Anek Latin", "Anek Gujarati", ui-sans-serif, system-ui, sans-serif;
+  --font-gujarati: "Anek Gujarati", "Noto Sans Gujarati", "Shruti", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+
+  /* Control-panel grey, ink, and the three phase colours used in India */
+  --color-panel: #d5dad6;
+  --color-ink: #101617;
+  --color-soft: #465153;
+  --color-phase-r: #c8291b;
+  --color-phase-y: #f2b51d;
+  --color-phase-b: #1a3fae;
+
+  --spacing-gutter: clamp(1.25rem, 2.8vw, 3rem);
+  --spacing-header: 3.75rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-panel);
+    color: var(--color-ink);
+    scroll-padding-top: var(--spacing-header);
+    scrollbar-color: var(--color-ink) var(--color-panel);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 450;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-phase-y);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .headline {
+    font-weight: 800;
+    font-size: clamp(3.25rem, 10vw, 10.5rem);
+    letter-spacing: -0.028em;
+    line-height: 0.88;
+  }
+
+  .lead {
+    font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+    line-height: 1.34;
+  }
+
+  /* The opening name. Two condensed lines on upright screens, one full-width line otherwise. */
+  .hero-name {
+    font-weight: 800;
+    font-stretch: 82%;
+    font-size: 40.5vw;
+    line-height: 0.82;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-name > span {
+    display: block;
+  }
+
+  @media (min-aspect-ratio: 1 / 1) {
+    .hero-name {
+      font-stretch: 100%;
+      font-size: min(21.6vw, 54svh);
+      line-height: 0.9;
+      white-space: nowrap;
+    }
+
+    .hero-name > span {
+      display: inline;
+    }
+  }
+
+  .closing-name {
+    font-family: var(--font-gujarati);
+    font-weight: 800;
+    font-size: min(23vw, 60svh);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Range inputs share one look everywhere and take the colour of their field. */
+  .slider {
+    --fill: 50%;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    background: transparent;
+    color: inherit;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .slider:active {
+    cursor: grabbing;
+  }
+
+  .slider::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(
+      to right,
+      currentColor var(--fill),
+      color-mix(in srgb, currentColor 32%, transparent) var(--fill)
+    );
+  }
+
+  .slider::-moz-range-track {
+    height: 5px;
+    border-radius: 3px;
+    background: linear-gradient(
+      to right,
+      currentColor var(--fill),
+      color-mix(in srgb, currentColor 32%, transparent) var(--fill)
+    );
+  }
+
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: calc((5px - 1.75rem) / 2);
+    border-radius: 50%;
+    border: 0;
+    background: radial-gradient(circle, var(--field) 0 22%, currentColor 26%);
+    transition: scale 0.15s ease;
+  }
+
+  .slider::-moz-range-thumb {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 0;
+    background: radial-gradient(circle, var(--field) 0 22%, currentColor 26%);
+    transition: scale 0.15s ease;
+  }
+
+  .slider:hover::-webkit-slider-thumb {
+    scale: 1.12;
+  }
+
+  .slider:hover::-moz-range-thumb {
+    scale: 1.12;
+  }
+
+  /* Program output prints row by row the first time it comes into view. */
+  .printing > * {
+    animation: print-row 1ms steps(1) both;
+    animation-delay: calc(var(--row) * 38ms);
+  }
+
+  @keyframes print-row {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .printing > * {
+      animation: none;
+    }
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+}
